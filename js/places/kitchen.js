@@ -65,9 +65,9 @@ PLACES.kitchen = {
 
 // Logan always brings a toy along when he is called.
 function callLogan() {
-  const { logan } = journey.people, hasDuck = game.save.cases.duck === "solved";
+  const { logan } = journey.people, isDuckDay = game.save.cases.duck === "solved" && Math.random() < 0.6;
   if (!logan || kitchen.toy) return;
-  const toys = TOYS.filter(({ name }) => (name === "duck") === (hasDuck && Math.random() < 0.6));
+  const toys = TOYS.filter(({ name }) => (name === "duck") === isDuckDay);
   const side = Math.sign(logan.x - game.leader.x) || 1;
   kitchen.toy = { ...toys[Math.floor(Math.random() * toys.length)], x: logan.x, y: logan.y, speed: 0, fall: 0, state: "coming", goal: Math.max(160, Math.min(1700, game.leader.x + side * 96)), restTime: 0 };
 }

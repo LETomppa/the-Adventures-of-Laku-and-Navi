@@ -45,4 +45,6 @@ await game.tap("KeyE");
 game.expect("Navi throws it", await game.waitFor("kitchen.toy.y < place.room.floor - 50", 2));
 await game.picture("toy-thrown");
 game.expect("Logan takes it home", await game.waitFor("kitchen.toy === null && Math.abs(journey.people.logan.x - WATCHER_X) < 3", 40));
+const toys = await game.read(`(() => { const names = new Set(); for (let call = 0; call < 400; call++) { kitchen.toy = null; callLogan(); names.add(String(kitchen.toy.name)); } kitchen.toy = null; return [...names].sort().join(); })()`);
+game.expect("Logan never comes without a toy", toys === "duck,ring,rope", toys);
 await game.finish();

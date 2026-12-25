@@ -621,6 +621,7 @@ function update(seconds) {
   pressed.clear();
 }
 
+const creditsLink = document.getElementById("credits-link");
 let previousTime = 0;
 function runFrame(now) {
   const seconds = Math.min(0.05, Math.max(0, (now - previousTime) / 1000));
@@ -631,6 +632,7 @@ function runFrame(now) {
   update(seconds);
   updateMusic();
   drawFrame();
+  creditsLink.hidden = game.mode !== "title";
 }
 
 loadPictures().then(() => {

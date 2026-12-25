@@ -16,4 +16,4 @@ To play from your own computer, download everything and open `index.html`.
 | Tab | swap dogs |
 | M, L, N | map, things to do, sound |
 
-Photos and sounds by others are listed in [CREDITS.md](CREDITS.md).
+Photos and sounds by others, and the licence of the pixel dogs (CC BY-SA 4.0), are in [CREDITS.md](CREDITS.md).

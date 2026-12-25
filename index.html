@@ -17,13 +17,17 @@
   html, body { margin: 0; height: 100%; background: #2a1710; overflow: hidden; }
   p { position: fixed; pointer-events: none; inset: auto 0 45%; margin: 0; padding: 0 24px; text-align: center; font: 14px/2 "Press Start 2P", monospace; color: #fbf6e6; }
   /* shown on phones, where there are no keys */
-  #keyboard-note { display: none; inset: auto 0 12px; font-size: 10px; }
+  #keyboard-note { display: none; inset: auto 0 24px; font-size: 10px; }
   @media (hover: none) and (pointer: coarse) { #keyboard-note { display: block; } }
+  #credits-link { position: fixed; right: 8px; bottom: 6px; font: 8px "Press Start 2P", monospace; color: #b9a9bb; text-decoration: none; }
+  #credits-link:hover { color: #fbf6e6; }
+  #credits-link[hidden] { display: none; }
   canvas { display: block; width: 100vw; height: 100vh; image-rendering: pixelated; }
 </style>
 </head>
 <body>
 <canvas id="screen"></canvas>
+<a id="credits-link" tabindex="-1" target="_blank" rel="noopener" href="https://github.com/LETomppa/the-Adventures-of-Laku-and-Navi/blob/main/CREDITS.md">Photo and sound credits</a>
 <p id="loading">Waking up Laku...</p>
 <p id="keyboard-note">This game needs a keyboard. Please open it on a computer.</p>
 <script src="js/config.js"></script>
