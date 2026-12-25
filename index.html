@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Adventures of Laku and Navi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Two cairn terriers, one missing sausage. A small retro adventure.">
+<meta property="og:title" content="The Adventures of Laku and Navi">
+<meta property="og:description" content="Two cairn terriers, one missing sausage. A small retro adventure.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://letomppa.github.io/the-Adventures-of-Laku-and-Navi/">
+<meta property="og:image" content="https://letomppa.github.io/the-Adventures-of-Laku-and-Navi/art/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="sprites/laku/portrait.png">
+<style>
+  @font-face { font-family: "Press Start 2P"; src: url("fonts/PressStart2P.ttf"); }
+  html, body { margin: 0; height: 100%; background: #2a1710; overflow: hidden; }
+  p { position: fixed; pointer-events: none; inset: auto 0 45%; margin: 0; padding: 0 24px; text-align: center; font: 14px/2 "Press Start 2P", monospace; color: #fbf6e6; }
+  /* shown on phones, where there are no keys */
+  #keyboard-note { display: none; inset: auto 0 12px; font-size: 10px; }
+  @media (hover: none) and (pointer: coarse) { #keyboard-note { display: block; } }
+  canvas { display: block; width: 100vw; height: 100vh; image-rendering: pixelated; }
+</style>
+</head>
+<body>
+<canvas id="screen"></canvas>
+<p id="loading">Waking up Laku...</p>
+<p id="keyboard-note">This game needs a keyboard. Please open it on a computer.</p>
+<script src="js/config.js"></script>
+<script src="js/barks.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/dog.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/story.js"></script>
+<script src="js/guard.js"></script>
+<script src="js/draw-guard.js"></script>
+<script src="js/journey.js"></script>
+<script src="js/roaming.js"></script>
+<script src="js/family.js"></script>
+<script src="js/draw-journey.js"></script>
+<script src="js/places/house.js"></script>
+<script src="js/places/street.js"></script>
+<script src="js/places/yard.js"></script>
+<script src="js/places/groomer.js"></script>
+<script src="js/places/forest.js"></script>
+<script src="js/places/kitchen.js"></script>
+<script src="js/cases.js"></script>
+<script src="js/credits.js"></script>
+<script src="js/input.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

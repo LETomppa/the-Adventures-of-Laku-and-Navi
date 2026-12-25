@@ -1,0 +1,41 @@
+// Replaying the story keeps free roam, new game erases everything.
+import { openGame } from "./browser.mjs";
+import { chapterSave } from "./chapters.mjs";
+
+const save = chapterSave(5, "door", { finished: [1, 2, 3, 4], balls: ["yard-0"], naps: ["yard"], cases: { sock: "solved" }, records: { smells: 4 }, best: 9, hasSeenList: true });
+const game = await openGame({ width: 960, height: 540, save });
+const stored = () => game.read("(({ chapter, balls, naps, cases, records, best }) => JSON.stringify([chapter, balls.length, naps.length, Object.keys(cases).length, Object.keys(records).length, best]))(readSave() ?? newSave())");
+const choose = async (label) => {
+  const steps = await game.read(`menuItems().findIndex((item) => item.label === "${label}") - game.menuIndex`);
+  for (let step = 0; step < Math.abs(steps); step++) await game.tap(steps > 0 ? "ArrowDown" : "ArrowUp");
+  await game.tap("Enter");
+  await game.pause(150);
+};
+await game.load();
+await choose("REPLAY STORY");
+await game.tap("Enter");
+await game.pause(500);
+await game.read("writeSave(), 0");
+game.expect("replaying the story keeps free roam", await stored() === "[1,1,1,1,1,9]", await stored());
+await game.load();
+await choose("NEW GAME");
+game.expect("a new game asks first", await game.read("game.mode === 'title' && menuItems()[game.menuIndex].label") === "ERASE EVERYTHING?");
+await game.picture("menu-new-game");
+game.expect("nothing is erased yet", await stored() === "[1,1,1,1,1,9]", await stored());
+await game.tap("ArrowUp");
+await game.tap("ArrowDown");
+game.expect("moving away forgets the question", await game.read("menuItems()[game.menuIndex].label") === "NEW GAME");
+await game.tap("Enter");
+await game.pause(150);
+await game.tap("Enter");
+await game.pause(500);
+await game.read("writeSave(), 0");
+game.expect("everything is new", await game.read("game.mode !== 'title'") && await stored() === "[1,0,0,0,0,0]", await stored());
+await game.load();
+await choose("FREE ROAM");
+await game.pause(1500);
+game.expect("free roam starts from nothing", await game.read("journey.isRoaming && !game.save.balls.length && !game.save.naps.length && !Object.keys(game.save.cases).length"));
+await game.read("writeSave = () => {}, localStorage.removeItem(SAVE_NAME), 0");
+await game.load();
+game.expect("the first time there is one new game", await game.read("menuItems().map(({ label }) => label).join()") === "NEW GAME,CHAPTERS,FREE ROAM,CONTROLS,SOUND: ON");
+await game.finish();
